@@ -1,0 +1,19 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <title>Purchases (Offline)</title>
+    <script src="https://whitphx.github.io/stlite/lib/v0.63.0/stlite.js"></script>
+    <style>body { margin: 0; }</style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module">
+      import appSource from "./app.py?raw";
+      stlite.mount(appSource, { root: document.getElementById("root") });
+      if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js');
+    </script>
+  </body>
+</html>
